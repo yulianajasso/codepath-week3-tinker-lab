@@ -75,3 +75,34 @@ class Customer:
         # Per the spec, purchase history verifies a real user: a customer is
         # legitimate once they have at least one past order.
         return bool(self.purchase_history)
+
+
+if __name__ == "__main__":
+    # Small manual scenario exercising each method.
+    # Adding items: Menu owns its MenuItem objects.
+    menu = Menu()
+    menu.add_item(MenuItem("Spicy Burger", 8.50, "Mains", popularity_rating=9))
+    menu.add_item(MenuItem("Large Soda", 2.00, "Drinks", popularity_rating=7))
+    menu.add_item(MenuItem("Cheesecake", 5.00, "Desserts", popularity_rating=5))
+
+    # Filtering categories.
+    print("Drinks on the menu:")
+    for item in menu.filter_by_category("Drinks"):
+        print(f"  - {item.name}: ${item.price:.2f}")
+
+    # Sorting menus by popularity (highest first; menu order is unchanged).
+    print("\nMenu by popularity:")
+    for item in menu.sort_by_popularity():
+        print(f"  - {item.name} (rating {item.popularity_rating})")
+
+    # Computing an order total.
+    order = Order()
+    order.add_item(menu.items[0])  # Spicy Burger
+    order.add_item(menu.items[1])  # Large Soda
+    print(f"\nOrder total: ${order.calculate_total():.2f}")
+
+    # Purchase history drives legitimacy.
+    customer = Customer("Ada")
+    print(f"Legitimate before any orders? {customer.is_legitimate()}")
+    customer.add_order(order)
+    print(f"Legitimate after first order?  {customer.is_legitimate()}")
