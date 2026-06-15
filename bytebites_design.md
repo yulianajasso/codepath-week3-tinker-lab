@@ -34,6 +34,7 @@ classDiagram
         +addItem(MenuItem) void
         +removeItem(MenuItem) void
         +filterByCategory(String) List~MenuItem~
+        +sortByPopularity() List~MenuItem~
         +getItems() List~MenuItem~
     }
 
@@ -86,9 +87,9 @@ classDiagram
         │ - category: String            │  sition)│ + addItem(MenuItem)          │
         │ - popularityRating: int       │         │ + removeItem(MenuItem)       │
         ├───────────────────────────────┤         │ + filterByCategory(String)   │
-        │ + getName()                   │         │ + getItems()                 │
-        │ + getPrice()                  │         └──────────────────────────────┘
-        │ + getCategory()               │
+        │ + getName()                   │         │ + sortByPopularity()         │
+        │ + getPrice()                  │         │ + getItems()                 │
+        │ + getCategory()               │         └──────────────────────────────┘
         │ + getPopularityRating(): int  │
         │ + setPopularityRating(int)    │
         └───────────────────────────────┘
@@ -118,6 +119,7 @@ classDiagram
 | MenuItem | setPopularityRating(int) | Rating changes over time as items sell |
 | Menu | addItem / removeItem / getItems | Manage the collection of items |
 | Menu | filterByCategory(String) | "filter by category such as Drinks or Desserts" |
+| Menu | sortByPopularity(): List\<MenuItem\> | Browse items most-popular-first (popularityRating, descending); returns a new list |
 | Order | addItem(MenuItem) / getItems | Build the transaction's item set |
 | Order | calculateTotal(): double | "compute the total cost" |
 
