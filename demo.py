@@ -1,6 +1,6 @@
 """End-to-end demo: build a menu, place an order, record it to a customer."""
 
-from bytebites import Customer, Menu, MenuItem, Order
+from models import Customer, Menu, MenuItem, Order
 
 
 def main() -> None:

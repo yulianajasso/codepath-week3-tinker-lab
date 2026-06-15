@@ -1,4 +1,4 @@
-from bytebites import Customer, Menu, MenuItem, Order
+from models import Customer, Menu, MenuItem, Order
 
 
 def test_menu_item_fields_and_default_rating():
